@@ -1,0 +1,1303 @@
+
+/* ==========================================================================
+   fluxo.store — storefront styles
+   Mobile-first, dark theme, logical properties for AR/EN RTL/LTR support.
+   ========================================================================== */
+
+/* ---- Tokens ---- */
+:root {
+  --bg:            #080c14;
+  --bg-gradient:   radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37,99,235,0.15) 0%, transparent 70%);
+  --surface:       #0f1624;
+  --surface-2:     #161f30;
+  --surface-3:     #1c2840;
+  --border:        rgba(255,255,255,0.07);
+  --border-hover:  rgba(99,179,237,0.45);
+  /* Light clay tokens, for the light group card below. groups.html loads
+   * this file but not clay.css, so the tokens are defined here with the
+   * same values as clay.css :root (light). */
+  --clay-line:     #e7dbff;
+  --clay-ink:      #211452;
+  --clay-muted:    #695b87;
+  --text:          #e8edf5;
+  --text-muted:    #7a8ea8;
+  --text-faint:    #4a5a70;
+  --accent:        #38bdf8;
+  --accent-dim:    rgba(56,189,248,0.12);
+  --accent-glow:   rgba(56,189,248,0.25);
+  --green:         #34d399;
+  --green-dim:     rgba(52,211,153,0.1);
+  --radius-sm:     8px;
+  --radius:        16px;
+  --radius-lg:     24px;
+  --shadow-card:   0 1px 3px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.35);
+  --shadow-hover:  0 4px 6px rgba(0,0,0,0.5), 0 20px 48px rgba(0,0,0,0.45);
+  --transition:    180ms cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  background-image: var(--bg-gradient);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Layout ---- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 40px);
+}
+
+/* ======================================================================== */
+/* Header                                                                    */
+/* ======================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background: rgba(8,12,20,0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-block-end: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+.brand:hover { opacity: 0.85; }
+
+.brand-dot { color: var(--accent); }
+
+/* Nav group */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/*
+ * Plain header links, used by the trust pages (about / refund / terms /
+ * privacy): the shared `.lang-toggle` button sits next to them, and an
+ * unstyled anchor would show the browser's default link colour on the dark
+ * header. `:not([class])` keeps the buttons that DO have their own classes
+ * (`.btn-back` on the product page) in charge of their own look.
+ */
+.header-nav > a:not([class]) {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.header-nav > a:not([class]):hover,
+.header-nav > a:not([class]):focus-visible {
+  color: var(--accent);
+}
+
+/* Language toggle */
+.lang-toggle {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+
+/* ======================================================================== */
+ /* Wallet (header chip, dialog, one-time key reveal)                         */
+ /* ======================================================================== */
+
+ /* Header chip — only rendered once a key is stored, so a first-time visitor
+    is not invited into a dialog they cannot do anything with yet. */
+ .wallet-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   border: 1px solid var(--border);
+   background: var(--surface-2);
+   color: var(--text);
+   border-radius: var(--radius-sm);
+   padding: 7px 14px;
+   font: inherit;
+   font-size: 0.82rem;
+   cursor: pointer;
+   white-space: nowrap;
+   transition: border-color var(--transition), color var(--transition), background var(--transition);
+ }
+ .wallet-chip:hover {
+   border-color: var(--green);
+   background: var(--green-dim);
+ }
+ .wallet-chip__label { color: var(--text-muted); }
+ .wallet-chip__value {
+   font-weight: 600;
+   color: var(--green);
+   font-variant-numeric: tabular-nums;
+ }
+ /* Offline indicator — shown when we have a cached balance but network failed */
+ .wallet-chip__value.wallet-chip--offline {
+   color: #facc15;
+   position: relative;
+ }
+ .wallet-chip__value.wallet-chip--offline::after {
+   content: "";
+   display: inline-block;
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: #facc15;
+   margin-inline-start: 6px;
+   vertical-align: middle;
+   animation: pulse 1.5s infinite;
+ }
+
+ @keyframes pulse {
+   0%, 100% { opacity: 1; }
+   50% { opacity: 0.4; }
+ }
+
+ /* <dialog> is centred by the UA; this adds the theme and the backdrop. */
+.wallet-dialog,
+.key-reveal {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0;
+  box-shadow: var(--shadow-hover);
+  max-inline-size: min(420px, calc(100vw - 32px));
+  inline-size: 100%;
+}
+.wallet-dialog::backdrop,
+.key-reveal::backdrop {
+  background: rgba(4, 7, 12, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.wallet-dialog__inner,
+.key-reveal__inner { padding: clamp(20px, 5vw, 28px); }
+
+.wallet-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 18px;
+}
+.wallet-dialog__title,
+.key-reveal__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.wallet-dialog__close {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+}
+.wallet-dialog__close:hover { color: var(--text); }
+
+/* Balance readout */
+.wallet-summary {
+  text-align: center;
+  padding-block: 8px 20px;
+  border-block-end: 1px solid var(--border);
+  margin-block-end: 20px;
+}
+.wallet-summary__label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.wallet-summary__label:empty { display: none; }
+.wallet-summary__amount {
+  margin: 4px 0 0;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+/* Forms */
+.wallet-form { margin-block-end: 4px; }
+.wallet-form--restore {
+  margin-block-start: 18px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--border);
+}
+.wallet-hint {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.wallet-field { display: block; margin-block-end: 12px; }
+.wallet-field > span {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.wallet-input {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+.wallet-input::placeholder { color: var(--text-faint); }
+.wallet-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+/* A code is read character by character, so it is always LTR and monospaced
+   — a 4-4-4-4 code in an RTL context otherwise renders with the groups
+   visually reversed, and the customer submits the wrong string. */
+.wallet-input--code {
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.wallet-submit {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--transition), background var(--transition), color var(--transition);
+}
+.wallet-submit:hover { filter: brightness(1.08); }
+.wallet-submit--ghost {
+  background: transparent;
+  color: var(--accent);
+}
+.wallet-submit--ghost:hover { background: var(--accent-dim); }
+.wallet-submit:disabled { opacity: 0.6; cursor: progress; }
+
+.wallet-link-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wallet-link-btn:hover { color: var(--text); }
+.wallet-link-btn--danger:hover { color: #f87171; }
+
+/* Messages */
+.wallet-message {
+  margin: 16px 0 0;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.wallet-message--ok {
+  background: var(--green-dim);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: var(--green);
+}
+.wallet-message--error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #f87171;
+}
+
+/* One-time key reveal — the highest-stakes screen in the feature: the only
+   moment the customer can ever copy their credential. */
+.key-reveal__warn {
+  margin: 12px 0 18px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #facc15;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.key-reveal__value {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  word-break: break-all;
+  text-align: center;
+  user-select: all;
+}
+.key-reveal__actions { display: grid; gap: 10px; }
+
+/* ======================================================================== */
+/* Hero                                                                      */
+/* ======================================================================== */
+
+.hero {
+  padding-block: clamp(48px, 8vw, 80px) clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-block-end: 22px;
+}
+
+.hero h1 {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--text) 40%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  margin: 16px auto 0;
+  max-width: 480px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ======================================================================== */
+/* Products grid                                                             */
+/* ======================================================================== */
+
+.products-section {
+  padding-block-end: clamp(48px, 8vw, 80px);
+}
+
+/* Column count for every storefront grid (folders AND products inside a
+   folder). One token, so the two can never drift apart again: the folders
+   were fixed to 4 while the products stayed on auto-fill and drifted to 6. */
+:root {
+  --grid-cols: 4;
+}
+@media (max-width: 1024px) {
+  :root { --grid-cols: 3; }
+}
+@media (max-width: 768px) {
+  :root { --grid-cols: 2; }
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 12px;
+  padding-block-start: 8px;
+}
+@media (min-width: 1280px) {
+  .products { gap: 14px; }
+}
+
+/*
+ * `.product-card` caps itself at 220px for the dense catalogue look. Inside a
+ * 4-up grid that cap leaves a ragged gap at the end of every column, so let
+ * the card stretch to the column it was given.
+ */
+.products > .product-card {
+  max-width: none;
+  width: 100%;
+  justify-self: stretch;
+}
+
+/* ---- Card ---- */
+.product-card {
+  max-width: 220px;
+  width: 100%;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* subtle top glow line */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,0.4), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.product-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.product-card:hover::before { opacity: 1; }
+
+/* ---- Card: top row ---- */
+.product-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin-block-end: 12px;
+}
+
+.product-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-align: right;
+}
+
+/* ensure product-card title honors horizontal layout */
+.product-card .product-name,
+.product-card .card__title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* eSIM type badge */
+.product-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  max-inline-size: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Card: description — hidden in card, visible in detail page ---- */
+.product-card .product-description,
+.product-card .card__desc,
+.product-card .description {
+  display: none;
+}
+.product-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  flex-grow: 1;
+  margin-block-end: 20px;
+}
+
+/* ---- Card: bottom row ---- */
+.product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 8px;
+  margin-block-start: auto;
+}
+
+/*
+ * The price is the reason a card exists, so it must never be pushed out of
+ * one. On a two-column phone layout the card is ~160px wide; a fixed 1.45rem
+ * price plus the stock badge overflowed it, so the size is clamped to the
+ * available width instead. It stays on one line and keeps the accent colour
+ * (the highest-contrast text on the card).
+ */
+.product-price {
+  font-size: clamp(0.98rem, 0.62rem + 1.5vw, 1.45rem);
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Provider number (مزود 1/2/3) on section pages — same light-blue pill
+   as .badge--provider on the homepage, visible on the dark theme. */
+.product-provider {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.product-stock {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #22c55e;
+  background: var(--green-dim);
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  max-width: 100%;
+}
+
+.product-stock::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+
+/* High specificity for out-of-stock red — must beat green */
+.product-card .product-stock.product-stock--out,
+.product-card .product-stock--out,
+.product-card .badge--out,
+.product-card .stock-badge--out,
+.product-card [data-stock="0"],
+.product-detail .product-stock.product-stock--out,
+.product-detail .product-stock--out,
+.product-detail .badge--out,
+.product-detail [data-stock="0"],
+.pd-card .product-stock.product-stock--out,
+.pd-card [data-stock="0"],
+.pd-stock.product-stock--out {
+  color: #c62828 !important;
+  background: rgba(198, 40, 40, 0.12) !important;
+  border-color: rgba(198, 40, 40, 0.35) !important;
+}
+.product-card .product-stock--out .dot,
+.product-card .badge--out .dot,
+.product-card [data-stock="0"] .dot,
+.product-card .product-stock--out::before,
+.product-card .product-stock--out::after,
+.product-card .badge--out::before,
+.product-card .badge--out::after,
+.product-card [data-stock="0"]::before,
+.product-card [data-stock="0"]::after {
+  background: #c62828 !important;
+  border-color: #c62828 !important;
+  color: #c62828 !important;
+}
+.product-card .product-stock:not(.product-stock--out):not(.badge--out):not([data-stock="0"]) {
+  color: #22c55e !important;
+}
+.product-card .product-stock--out,
+.product-card .badge--out,
+.product-card [data-stock="0"] {
+}
+.product-stock--out {
+  color: #c62828;
+  background: rgba(248,113,113,0.1);
+  border-color: rgba(248,113,113,0.25);
+  font-weight: 700;
+}
+
+.product-card,
+.card { overflow: visible; }
+.product-card .card__body,
+.card__body { overflow: visible; }
+
+.product-stock--out::before {
+  background: #f87171;
+}
+
+/* ======================================================================== */
+/* States: loading / error / empty                                          */
+/* ======================================================================== */
+
+.state-box {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: clamp(48px, 8vw, 80px) 24px;
+  color: var(--text-muted);
+}
+
+/* Loading skeleton */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-block-start: 8px;
+  width: 100%;
+}
+
+@media (min-width: 580px) {
+  .skeleton-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .skeleton-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.skeleton-line {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface-3) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-line--title  { height: 18px; width: 70%; margin-block-end: 10px; }
+.skeleton-line--badge  { height: 18px; width: 30%; margin-block-end: 16px; }
+.skeleton-line--body   { height: 13px; margin-block-end: 8px; }
+.skeleton-line--body-2 { height: 13px; width: 80%; margin-block-end: 24px; }
+.skeleton-line--price  { height: 22px; width: 45%; margin-block-start: 16px; }
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* Error state */
+.state-icon {
+  font-size: 2.5rem;
+  margin-block-end: 12px;
+  line-height: 1;
+}
+.state-box p {
+  margin: 0 0 20px;
+  font-size: 1rem;
+}
+
+.retry-button {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.retry-button:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-1px);
+}
+
+/* ======================================================================== */
+/* Footer                                                                   */
+/* ======================================================================== */
+
+.site-footer {
+  margin-block-start: auto;
+  border-block-start: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 20px;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.footer-brand {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* The coloured dot in "fluxo.store". A class rather than a style attribute:
+   the storefront CSP is style-src 'self', which blocks inline styles outright. */
+.footer-brand__accent {
+  color: var(--accent);
+}
+
+/* Product image in card — full visible, no crop */
+.product-image-wrap {
+  width: 100%;
+  /* One box shape for every card: tall logos, wide banners and tiny icons all
+     occupy the same footprint, so the grid never looks ragged. 16/10 rather
+     than 4/3 because the catalogue is mostly logos and screenshots: the taller
+     box left a visible band of empty surface above and below each one. */
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Same dark surface as the category cards — a white box inside a dark card
+     is what made the grid feel inconsistent. */
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(56,189,248,0.10) 0%, transparent 65%),
+    var(--surface-2);
+  border-radius: var(--radius-sm);
+  margin-block-end: 14px;
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+.product-image {
+  width: 100%;
+  height: 100%;
+  /* contain, never cover: a supplier logo must not be cropped. The box is the
+     same for every product, so the grid stays even even when the sources are
+     a tall logo, a wide banner and a square icon. No scale transform: it used
+     to overflow the box and so put a different amount of image in every card. */
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.product-image-placeholder {
+  font-size: 2.6rem;
+  line-height: 1;
+  opacity: 0.4;
+  filter: grayscale(0.2);
+}
+
+/* ======================================================================== */
+/* Groups grid — the folders/categories list, four across then wrap         */
+/* ======================================================================== */
+
+/*
+ * This lives in the stylesheet instead of a `style="..."` attribute on the
+ * markup for a reason: the storefront is served with `style-src 'self'`
+ * (see STOREFRONT_CSP in src/app.js), so the browser drops every inline style
+ * block in the HTML. The grid declaration on #groups-grid was silently
+ * discarded, the element fell back to display:block, and the folders stacked
+ * one per row. Anything that must affect layout has to be a class.
+ */
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+
+/*
+ * `.card` caps itself at 220px for the dense admin grids. Inside the folder
+ * grid that cap leaves a ragged gap in every column, so let the cards stretch
+ * to fill the column they were given.
+ */
+.groups-grid > .card {
+  max-width: none;
+  width: 100%;
+  justify-self: stretch;
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer trust links (من نحن / تواصل / الاسترجاع / الشروط)            */
+/* ------------------------------------------------------------------ */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-block-start: 10px;
+}
+.footer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  border-block-end: 1px solid transparent;
+  padding-block-end: 2px;
+  transition: color var(--transition), border-color var(--transition);
+}
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--accent);
+  border-block-end-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Static trust pages (about / returns / terms)                        */
+/* ------------------------------------------------------------------ */
+.page-content {
+  padding-block: 40px 64px;
+}
+.page-content h1 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.page-content .page-lead {
+  color: var(--text-muted);
+  margin: 0 0 28px;
+  font-size: 1.02rem;
+}
+.page-content section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-block-end: 16px;
+}
+.page-content h2 {
+  font-size: 1.12rem;
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+.page-content p,
+.page-content li {
+  color: var(--text);
+  margin-block: 6px;
+  line-height: 1.8;
+}
+.page-content ul { padding-inline-start: 20px; margin: 8px 0 0; }
+.page-content a { color: var(--accent); }
+.page-content .page-note {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+/* Language toggle on static pages */
+.lang-toggle.is-plain {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+
+/* Muted helper line (replaces inline `opacity: 0.7` paragraphs). */
+.text-muted { color: var(--text-muted); }
+
+/* ---- Standalone group page (groups.html) ---- */
+.group-page { padding-block: 24px; }
+.group-page__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 16px;
+  margin-block-start: 16px;
+}
+.group-sub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: #ffffff;
+  color: var(--clay-ink);
+  border: 1px solid var(--clay-line);
+  border-radius: 12px;
+}
+.group-sub-card h3 { margin: 0; font-size: 1rem; }
+.group-sub-card p { margin: 0; font-size: 0.9rem; }
+.group-sub-card .text-muted { color: var(--clay-muted); }
+.group-sub-card__cta {
+  align-self: flex-start;
+  margin-block-start: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1a1046, #6c2bd9);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.product-stock--in { color: #22c55e !important; }
+.product-stock--out { color: #dc2626 !important; background: rgba(220,38,38,0.12) !important; border-color: rgba(220,38,38,0.35) !important; }
+.product-stock--checking { color: #eab308 !important; }
+
+/* Shared card grid — natural small cards, auto-sized by content */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-width: 220px;
+  width: 100%;
+  justify-self: start;
+}
+@media (min-width: 1280px) {
+  .card-grid { gap: 14px; }
+}
+.card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+.card__image--group {
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+}
+/* Category artwork is a cover image: filling the fixed 16:10 box keeps every
+   category card the same shape regardless of the uploaded ratio. */
+.card__image--group img {
+  object-fit: cover;
+  transform: none;
+}
+.card__body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.card__title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+.card__desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .btn { font-size: 12px; padding: 6px 10px; }
+.card__placeholder { font-size: 2.2rem; opacity: 0.4; }
+
+/* ---- Product detail page image ---- */
+.pd-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: var(--radius);
+  margin-block-end: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* ======================================================================== */
+/* Reduced motion                                                           */
+/* ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .retry-button,
+  .lang-toggle { transition: none; }
+  .product-card:hover { transform: none; }
+  .retry-button:hover { transform: none; }
+  .skeleton-line { animation: none; background: var(--surface-2); }
+}
+
+/* Restriction Alert — bold red, unmissable */
+.restriction-alert {
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, #7f1d1d, #991b1b);
+  border: 3px solid #ef4444;
+  color: #fff;
+  padding: 20px 24px;
+  margin-block-end: 24px;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  line-height: 1.5;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18), 0 8px 32px rgba(0, 0, 0, 0.4);
+  text-transform: none;
+}
+
+/* ======================================================================== */
+/* Toolbar: search / sort / stock filter (feature F2)                        */
+/* ======================================================================== */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block-end: clamp(18px, 3vw, 28px);
+}
+
+.toolbar input[type="search"],
+.toolbar select {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+}
+.toolbar input[type="search"] { flex: 1 1 240px; min-inline-size: 0; }
+.toolbar input[type="search"]::placeholder { color: var(--text-faint); }
+.toolbar input[type="search"]:focus,
+.toolbar select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.toolbar select { cursor: pointer; }
+
+/* In-stock checkbox chip */
+.in-stock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition);
+}
+.in-stock-label:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+.in-stock-label input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ======================================================================== */
+/* Footer support buttons (feature F4)                                       */
+/* ======================================================================== */
+
+.support-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.support-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.support-btn--whatsapp::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.support-btn--telegram::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-btn { transition: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ---- Official Omani Rial sign (shared by product/display pages) ---- */
+.price-omr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.price-omr .omr-symbol {
+  width: auto;
+  height: 1em;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.price-omr__amount { line-height: 1; }

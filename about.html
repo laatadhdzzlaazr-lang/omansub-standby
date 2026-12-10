@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  ==========================================================================
+   fluxo.store — about / contact — public/about.html
+  ==========================================================================
+
+   The trust page a first-time buyer lands on from the storefront header, the
+   footer or a product page. It answers the three questions that stop a sale:
+
+     - who am I buying from ("من يقف خلف المتجر"),
+     - what exactly is sold here (subscriptions, codes, credits, eSIM),
+     - how do I reach a human if something goes wrong (real channels from
+       GET /api/support, never a hardcoded number).
+
+   Bilingual through public/pages.js: every fixed string carries data-ar /
+   data-en and the page follows the language the visitor picked on the
+   storefront (the shared "fluxo_lang" key). No inline script: the storefront
+   CSP is script-src 'self'.
+
+   No legal entity, address or registration number is invented here: the store
+   brand and the published support channels are the identity this page claims,
+   which is exactly what the operator asked for.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>من نحن — fluxo.store</title>
+  <meta name="description" content="من نحن وكيف نعمل: اشتراكات وأكواد وأرصدة رقمية بأسعار واضحة، تسليم إلكتروني فوري، ودعم مباشر قبل الشراء وبعده.">
+  <meta name="theme-color" content="#FBF8FF">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js?v=2026111506"></script>
+  <link rel="stylesheet" href="/styles.css?v=2026111901">
+  <link rel="stylesheet" href="/clay.css?v=2026111901">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="fluxo.store">
+        <svg class="brand-mark" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brand-mark-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1A1046"/>
+              <stop offset="1" stop-color="#6C2BD9"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="10" fill="url(#brand-mark-grad)"/>
+          <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+            <path d="M 29.5 12.2 A 13 13 0 0 0 12.2 29.5"/>
+            <path d="M 18.5 35.8 A 13 13 0 0 0 35.8 18.5"/>
+          </g>
+          <circle cx="33.2" cy="14.8" r="2.2" fill="#ffffff"/>
+          <circle cx="14.8" cy="33.2" r="2.2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-word" dir="ltr">fluxo<span class="brand-dot">.</span>store</span>
+      </a>
+      <nav class="header-nav">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="تفعيل الوضع الليلي" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g class="theme-toggle__moon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/>
+            </g>
+            <g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+            </g>
+          </svg>
+        </button>
+        <a href="/" data-ar="العودة للمتجر" data-en="Back to the store">العودة للمتجر</a>
+        <button id="lang-toggle" class="lang-toggle" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+
+    <h1 data-ar="من نحن" data-en="About us">من نحن</h1>
+    <p class="page-lead"
+       data-ar="fluxo.store متجر رقمي مستقل لبيع الاشتراكات والمنتجات الرقمية: اشتراكات أدوات وخدمات (ذكاء اصطناعي، تصميم، إنتاجية، تطوير)، أكواد وأرصدة، وبطاقات eSIM للسفر. كل شيء يُسلَّم إلكترونياً بعد إتمام الدفع."
+       data-en="fluxo.store is an independent digital store selling subscriptions and digital products: software and service subscriptions (AI, design, productivity, development), codes and credits, and travel eSIM cards. Everything is delivered electronically after payment.">
+      fluxo.store متجر رقمي مستقل لبيع الاشتراكات والمنتجات الرقمية: اشتراكات أدوات وخدمات (ذكاء اصطناعي، تصميم، إنتاجية، تطوير)، أكواد وأرصدة، وبطاقات eSIM للسفر. كل شيء يُسلَّم إلكترونياً بعد إتمام الدفع.
+    </p>
+
+    <section>
+      <h2 data-ar="ما الذي نبيعه" data-en="What we sell">ما الذي نبيعه</h2>
+      <ul>
+        <li data-ar="اشتراكات أدوات ومساعدات (مثل أدوات الذكاء الاصطناعي والتصميم والإنتاجية) بمدد مختلفة."
+            data-en="Tool and assistant subscriptions (AI, design, productivity tools) in several durations.">اشتراكات أدوات ومساعدات (مثل أدوات الذكاء الاصطناعي والتصميم والإنتاجية) بمدد مختلفة.</li>
+        <li data-ar="أكواد تفعيل وأرصدة خدمات تُسلَّم كنص أو رابط تفعيل."
+            data-en="Activation codes and service credits delivered as text or an activation link.">أكواد تفعيل وأرصدة خدمات تُسلَّم كنص أو رابط تفعيل.</li>
+        <li data-ar="بطاقات eSIM للسفر عند توفرها في الكتالوج."
+            data-en="Travel eSIM cards whenever the catalogue carries them.">بطاقات eSIM للسفر عند توفرها في الكتالوج.</li>
+        <li data-ar="كل هذه المنتجات رقمية 100% — لا شحن، ولا تسليم يدوي، ولا مبالغ مخفية."
+            data-en="All of it is 100% digital — no shipping, no manual handover, no hidden fees.">كل هذه المنتجات رقمية 100% — لا شحن، ولا تسليم يدوي، ولا مبالغ مخفية.</li>
+      </ul>
+      <p class="page-note"
+         data-ar="الأقسام داخل الكتالوج هي التصنيف الرسمي للمتجر: كل منتج يظهر داخل القسم الذي ينتمي إليه، والسعر والكمية المتاحة مكتوبان على بطاقة المنتج قبل الدخول إلى تفاصيله."
+         data-en="The catalogue's sections are the store's official classification: every product sits inside the section it belongs to, and the price and available stock are printed on the product card before you open it.">
+        الأقسام داخل الكتالوج هي التصنيف الرسمي للمتجر: كل منتج يظهر داخل القسم الذي ينتمي إليه، والسعر والكمية المتاحة مكتوبان على بطاقة المنتج قبل الدخول إلى تفاصيله.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="كيف نعمل" data-en="How it works">كيف نعمل</h2>
+      <ul>
+        <li data-ar="تختار المنتج من داخل قسمه وتشوف السعر والكمية المتوفرة قبل الشراء."
+            data-en="Pick a product inside its category and see the price and available stock before buying.">تختار المنتج من داخل قسمه وتشوف السعر والكمية المتوفرة قبل الشراء.</li>
+        <li data-ar="تدفع عبر بوابة دفع دولية تعمل كـ«بائع رسمي» (Merchant of Record)، يعني بيانات بطاقتك ما بتوصلش لنا أبداً."
+            data-en="You pay through an international gateway acting as Merchant of Record, so your card details never reach us.">تدفع عبر بوابة دفع دولية تعمل كـ«بائع رسمي» (Merchant of Record)، يعني بيانات بطاقتك ما بتوصلش لنا أبداً.</li>
+        <li data-ar="بعد نجاح الدفع يوصل المنتج إلكترونياً (كود أو رابط تفعيل أو بيانات دخول) على نفس صفحة الطلب."
+            data-en="After a successful payment the product is delivered electronically (code, activation link or login) on the order page itself.">بعد نجاح الدفع يوصل المنتج إلكترونياً (كود أو رابط تفعيل أو بيانات دخول) على نفس صفحة الطلب.</li>
+        <li data-ar="أي مشكلة في التسليم أو التفعيل تواصل معنا مباشرة ونراجع الطلب لك."
+            data-en="If anything fails to deliver or activate, contact us and we will review your order.">أي مشكلة في التسليم أو التفعيل تواصل معنا مباشرة ونراجع الطلب لك.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="ليش تثق بنا" data-en="Why trust us">ليش تثق بنا</h2>
+      <ul>
+        <li data-ar="السعر على بطاقة كل منتج، وتشوف السعر الابتدائي على كل قسم — بدون ما تفتح منتجاً منتجاً."
+            data-en="The price is on every product card, with a starting price on each section — no need to open products one by one.">السعر على بطاقة كل منتج، وتشوف السعر الابتدائي على كل قسم — بدون ما تفتح منتجاً منتجاً.</li>
+        <li data-ar="مخزون حقيقي متحدَّث باستمرار من المورّد، فما نعرضش كمية نفدت."
+            data-en="Stock is synced continuously from our supplier, so we do not offer what has run out.">مخزون حقيقي متحدَّث باستمرار من المورّد، فما نعرضش كمية نفدت.</li>
+        <li data-ar="سياسة استرجاع وشروط استخدام منشورة، ومكتوبة بلغة واضحة قبل ما تدفع."
+            data-en="A published refund policy and terms of use, written in plain language before you pay.">سياسة استرجاع وشروط استخدام منشورة، ومكتوبة بلغة واضحة قبل ما تدفع.</li>
+        <li data-ar="دعم بشري مباشر قبل الشراء وبعده — نفس القناة ونفس الشخص."
+            data-en="Direct human support before and after purchase — the same channel, the same people.">دعم بشري مباشر قبل الشراء وبعده — نفس القناة ونفس الشخص.</li>
+      </ul>
+      <p class="page-note">
+        <a href="/returns.html" data-ar="سياسة الاسترجاع" data-en="Refund policy">سياسة الاسترجاع</a>
+        ·
+        <a href="/terms.html" data-ar="شروط الاستخدام" data-en="Terms of use">شروط الاستخدام</a>
+        ·
+        <a href="/privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</a>
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="من يقف خلف المتجر" data-en="Who stands behind the store">من يقف خلف المتجر</h2>
+      <p data-ar="fluxo.store علامة تجارية رقمية مستقلة يديرها فريق صغير متخصص في الاشتراكات الرقمية. لا نبيع بيانات ولا نتاجر في معلومات العملاء؛ عملنا هو تسليم ما تدفع مقابله، والرد عليك إذا تعطّل شيء."
+         data-en="fluxo.store is an independent digital brand run by a small team specialised in digital subscriptions. We do not sell data or trade in customer information; our job is to deliver what you paid for and to answer you when something breaks.">
+        fluxo.store علامة تجارية رقمية مستقلة يديرها فريق صغير متخصص في الاشتراكات الرقمية. لا نبيع بيانات ولا نتاجر في معلومات العملاء؛ عملنا هو تسليم ما تدفع مقابله، والرد عليك إذا تعطّل شيء.
+      </p>
+      <p data-ar="القنوات المنشورة في هذه الصفحة هي القنوات الرسمية الوحيدة للتواصل معنا. لا نطلب منك كلمات مرور، ولا نرسل روابط دفع على الخاص، ولا نتواصل معك من أي حساب آخر."
+         data-en="The channels published on this page are the only official way to reach us. We never ask for your passwords, never send payment links in private messages, and never contact you from any other account.">
+        القنوات المنشورة في هذه الصفحة هي القنوات الرسمية الوحيدة للتواصل معنا. لا نطلب منك كلمات مرور، ولا نرسل روابط دفع على الخاص، ولا نتواصل معك من أي حساب آخر.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2 data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</h2>
+      <p data-ar="أسرع طريقة للرد: واتساب أو تلغرام. اضغط الزر ويفتح لك المحادثة مباشرة، وابعت رقم الطلب لو كان عندك طلب قائم."
+         data-en="Fastest way to reach us: WhatsApp or Telegram. Tap a button to open the chat, and include your order number if you already have one.">
+        أسرع طريقة للرد: واتساب أو تلغرام. اضغط الزر ويفتح لك المحادثة مباشرة، وابعت رقم الطلب لو كان عندك طلب قائم.
+      </p>
+      <div id="support-buttons" class="support-buttons" hidden>
+        <a id="support-whatsapp" class="support-btn support-btn--whatsapp" target="_blank" rel="noopener noreferrer"></a>
+        <a id="support-telegram" class="support-btn support-btn--telegram" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <p id="support-empty" class="page-note" hidden
+         data-ar="قنوات الدعم غير مفعّلة حالياً — يمكن معرفة طريقة التواصل من صفحة الطلب."
+         data-en="Support channels are not enabled right now — you can find contact details on your order page.">
+        قنوات الدعم غير مفعّلة حالياً — يمكن معرفة طريقة التواصل من صفحة الطلب.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="ملاحظة مهمة" data-en="Important note">ملاحظة مهمة</h2>
+      <p class="page-note"
+         data-ar="الأسعار معروضة بعملة كل منتج، والدفع يتم عبر بوابة دفع دولية فقط. نحن لا نطلب منك بيانات بنكية مباشرة أبداً، ولا نرسل لك روابط دفع خارج نطاق هذا الموقع."
+         data-en="Prices are shown in each product's currency and payment happens only through an international gateway. We never ask for your bank details directly, and we never send payment links outside this site.">
+        الأسعار معروضة بعملة كل منتج، والدفع يتم عبر بوابة دفع دولية فقط. نحن لا نطلب منك بيانات بنكية مباشرة أبداً، ولا نرسل لك روابط دفع خارج نطاق هذا الموقع.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-ar="الأسعار معروضة بعملة كل منتج." data-en="Prices shown in each product's currency.">الأسعار معروضة بعملة كل منتج.</p>
+      <nav class="footer-nav" aria-label="روابط الثقة">
+        <a id="nav-about"   href="/about.html">من نحن</a>
+        <a id="nav-contact" href="/about.html#contact">تواصل معنا</a>
+        <a id="nav-returns" href="/returns.html">سياسة الاسترجاع</a>
+        <a id="nav-terms"   href="/terms.html">شروط الاستخدام</a>
+        <a id="nav-privacy" href="/privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <p class="footer-brand">fluxo<span class="footer-brand__accent">.</span>store</p>
+    </div>
+  </footer>
+
+  <script src="/pages.js?v=2026111901" defer></script>
+</body>
+</html>

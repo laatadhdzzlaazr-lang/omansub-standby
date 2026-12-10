@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  ==========================================================================
+   fluxo.store — refund policy — public/returns.html
+  ==========================================================================
+
+   Rewritten for what the store actually sells (subscriptions, codes, credits
+   and eSIM cards) instead of the single PDF it used to describe, and made
+   bilingual through public/pages.js so an English session never lands on an
+   Arabic policy page.
+
+   Deliberately never hardcodes a phone number: the contact channels are the
+   ones the store publishes at /about.html#contact (GET /api/support), so there
+   is one place to change them.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سياسة الاسترجاع — fluxo.store</title>
+  <meta name="description" content="سياسة استرجاع fluxo.store للمنتجات الرقمية: الحالات المقبولة، مدة الطلب، ومدة المعالجة، والاستثناءات.">
+  <meta name="theme-color" content="#FBF8FF">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js?v=2026111506"></script>
+  <link rel="stylesheet" href="/styles.css?v=2026111901">
+  <link rel="stylesheet" href="/clay.css?v=2026111901">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="fluxo.store">
+        <span class="brand-word" dir="ltr">fluxo<span class="brand-dot">.</span>store</span>
+      </a>
+      <nav class="header-nav">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="تفعيل الوضع الليلي" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g class="theme-toggle__moon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/>
+            </g>
+            <g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+            </g>
+          </svg>
+        </button>
+        <a href="/" data-ar="العودة للمتجر" data-en="Back to the store">العودة للمتجر</a>
+        <button id="lang-toggle" class="lang-toggle" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+
+    <h1 data-ar="سياسة الاسترجاع" data-en="Refund policy">سياسة الاسترجاع</h1>
+    <p class="page-lead"
+       data-ar="المنتجات هنا رقمية وتُسلَّم فوراً، لذلك الاسترجاع له حالات محدَّدة — لكنها مكتوبة بوضوح، ونطبّقها كما هي. آخر تحديث: أكتوبر 2026."
+       data-en="Everything sold here is digital and delivered instantly, so refunds follow defined cases — but they are written plainly, and this is exactly how we apply them. Last updated: October 2026.">
+      المنتجات هنا رقمية وتُسلَّم فوراً، لذلك الاسترجاع له حالات محدَّدة — لكنها مكتوبة بوضوح، ونطبّقها كما هي. آخر تحديث: أكتوبر 2026.
+    </p>
+
+    <section>
+      <h2 data-ar="1. المبدأ العام" data-en="1. General principle">1. المبدأ العام</h2>
+      <p data-ar="بعد تسليم المنتج إلكترونياً لا يمكن «إرجاعه» فعلياً، فهو كود أو ترخيص أو خدمات اشتراك تم تسليمها. لذلك لا نقبل الاسترجاع بعد التسليم الكامل والاستخدام، إلا في الحالات المنصوص عليها في البند 2."
+         data-en="Once a digital product is delivered it cannot physically be returned — it is a code, a licence, or subscription access that has been handed over. So we do not refund after full delivery and use, except in the cases listed in clause 2.">
+        بعد تسليم المنتج إلكترونياً لا يمكن «إرجاعه» فعلياً، فهو كود أو ترخيص أو خدمات اشتراك تم تسليمها. لذلك لا نقبل الاسترجاع بعد التسليم الكامل والاستخدام، إلا في الحالات المنصوص عليها في البند 2.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="2. حالات نُعيد فيها المبلغ كاملاً" data-en="2. Cases refunded in full">2. حالات نُعيد فيها المبلغ كاملاً</h2>
+      <ul>
+        <li data-ar="لم تستلم المنتج خلال 24 ساعة من الدفع ولم نتمكن من تسليمه."
+            data-en="You did not receive the product within 24 hours of payment and we could not deliver it.">لم تستلم المنتج خلال 24 ساعة من الدفع ولم نتمكن من تسليمه.</li>
+        <li data-ar="الكود أو رابط التفعيل لا يعمل، ولا يوجد بديل نسلّمه لك."
+            data-en="The code or activation link does not work and we have no replacement to deliver.">الكود أو رابط التفعيل لا يعمل، ولا يوجد بديل نسلّمه لك.</li>
+        <li data-ar="تم خصم المبلغ أكثر من مرة لنفس الطلب."
+            data-en="You were charged more than once for the same order.">تم خصم المبلغ أكثر من مرة لنفس الطلب.</li>
+        <li data-ar="طلبت الإلغاء قبل التسليم — أي قبل إرسال الكود أو تفعيل الاشتراك."
+            data-en="You cancelled before delivery — that is, before the code was sent or the subscription was activated.">طلبت الإلغاء قبل التسليم — أي قبل إرسال الكود أو تفعيل الاشتراك.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="3. مدة تقديم الطلب" data-en="3. How long you have to ask">3. مدة تقديم الطلب</h2>
+      <p data-ar="يجب التواصل معنا خلال 7 أيام من تاريخ الدفع. بعد هذه المدة لا يمكن استرجاع الطلب."
+         data-en="You must contact us within 7 days of the payment date. After that window an order cannot be refunded.">
+        يجب التواصل معنا خلال 7 أيام من تاريخ الدفع. بعد هذه المدة لا يمكن استرجاع الطلب.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="4. كيف تطلب استرجاعاً" data-en="4. How to request a refund">4. كيف تطلب استرجاعاً</h2>
+      <p data-ar="راسلنا من صفحة «تواصل معنا» المنشورة في هذا الموقع، وأرسل مع الطلب:"
+         data-en="Message us through the Contact us page published on this site, and include:">
+        راسلنا من صفحة «تواصل معنا» المنشورة في هذا الموقع، وأرسل مع الطلب:
+      </p>
+      <ul>
+        <li data-ar="البريد الإلكتروني المستخدم في الشراء."
+            data-en="The email address used for the purchase.">البريد الإلكتروني المستخدم في الشراء.</li>
+        <li data-ar="رقم الطلب أو رقم المعاملة من بوابة الدفع."
+            data-en="The order number or the payment gateway's transaction number.">رقم الطلب أو رقم المعاملة من بوابة الدفع.</li>
+        <li data-ar="وصف المشكلة، وصورة للخطأ إن وُجد."
+            data-en="A description of the problem, with a screenshot of the error if there is one.">وصف المشكلة، وصورة للخطأ إن وُجد.</li>
+      </ul>
+      <p class="page-note">
+        <a href="/about.html#contact" data-ar="صفحة التواصل" data-en="Contact page">صفحة التواصل</a>
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="5. مدة المعالجة" data-en="5. Processing time">5. مدة المعالجة</h2>
+      <p data-ar="تُعالج طلبات الاسترجاع خلال 5–7 أيام عمل، ويعود المبلغ إلى وسيلة الدفع الأصلية عبر بوابة الدفع. مدة ظهور المبلغ في حسابك تعتمد على البنك أو الجهة المصدِّرة للبطاقة."
+         data-en="Refund requests are processed within 5–7 business days, and the amount returns to the original payment method through the payment gateway. How fast it appears in your statement depends on your bank or card issuer.">
+        تُعالج طلبات الاسترجاع خلال 5–7 أيام عمل، ويعود المبلغ إلى وسيلة الدفع الأصلية عبر بوابة الدفع. مدة ظهور المبلغ في حسابك تعتمد على البنك أو الجهة المصدِّرة للبطاقة.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="6. حالات لا يُقبل فيها الاسترجاع" data-en="6. Cases we cannot refund">6. حالات لا يُقبل فيها الاسترجاع</h2>
+      <ul>
+        <li data-ar="تم استخدام المنتج أو تفعيله بالكامل (الكود استُخدم، أو الاشتراك فُعّل على حسابك)."
+            data-en="The product was fully used or activated (the code was redeemed, or the subscription was activated on your account).">تم استخدام المنتج أو تفعيله بالكامل (الكود استُخدم، أو الاشتراك فُعّل على حسابك).</li>
+        <li data-ar="مضى أكثر من 7 أيام على تاريخ الدفع."
+            data-en="More than 7 days have passed since the payment date.">مضى أكثر من 7 أيام على تاريخ الدفع.</li>
+        <li data-ar="عدم الرضا عن الميزات التي يقدّمها المزوّد الخارجي، أو تغيير رأيك بعد التسليم."
+            data-en="Dissatisfaction with features provided by the third-party vendor, or a change of mind after delivery.">عدم الرضا عن الميزات التي يقدّمها المزوّد الخارجي، أو تغيير رأيك بعد التسليم.</li>
+        <li data-ar="إعادة بيع المنتج أو مشاركته مع آخرين، وهو مخالف لشروط الاستخدام."
+            data-en="Reselling the product or sharing it with others, which breaches the terms of use.">إعادة بيع المنتج أو مشاركته مع آخرين، وهو مخالف لشروط الاستخدام.</li>
+        <li data-ar="إدخال بريد إلكتروني غير صحيح واستخدام التسليم فعلاً من طرف آخر."
+            data-en="An incorrect email address was entered and the delivery was in fact used by someone else.">إدخال بريد إلكتروني غير صحيح واستخدام التسليم فعلاً من طرف آخر.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="7. الاشتراكات والخدمات الخارجية" data-en="7. Subscriptions and third-party services">7. الاشتراكات والخدمات الخارجية</h2>
+      <p data-ar="الاشتراكات المعروضة خدمات يملكها ويشغّلها مزوّدها، وقد يعدّل المزوّد الميزات أو يوقف الخدمة. نحن نضمن تسليم ما وُصف في الطلب، ولا نتحكم في قرارات المزوّد — وإذا أوقف المزوّد الخدمة قبل انتهاء المدة المدفوعة، راجعنا الحالة وفق هذه السياسة وشروط الاستخدام."
+         data-en="The subscriptions on offer are services owned and operated by their vendor, and the vendor may change features or discontinue a service. We guarantee the delivery of what the order described; we do not control the vendor's decisions — and if the vendor stops the service before the paid term ends, we review the case under this policy and the terms of use.">
+        الاشتراكات المعروضة خدمات يملكها ويشغّلها مزوّدها، وقد يعدّل المزوّد الميزات أو يوقف الخدمة. نحن نضمن تسليم ما وُصف في الطلب، ولا نتحكم في قرارات المزوّد — وإذا أوقف المزوّد الخدمة قبل انتهاء المدة المدفوعة، راجعنا الحالة وفق هذه السياسة وشروط الاستخدام.
+      </p>
+      <p class="page-note">
+        <a href="/terms.html" data-ar="اقرأ شروط الاستخدام" data-en="Read the terms of use">اقرأ شروط الاستخدام</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-ar="الأسعار معروضة بعملة كل منتج." data-en="Prices shown in each product's currency.">الأسعار معروضة بعملة كل منتج.</p>
+      <nav class="footer-nav" aria-label="روابط الثقة">
+        <a id="nav-about"   href="/about.html">من نحن</a>
+        <a id="nav-contact" href="/about.html#contact">تواصل معنا</a>
+        <a id="nav-returns" href="/returns.html">سياسة الاسترجاع</a>
+        <a id="nav-terms"   href="/terms.html">شروط الاستخدام</a>
+        <a id="nav-privacy" href="/privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <p class="footer-brand">fluxo<span class="footer-brand__accent">.</span>store</p>
+    </div>
+  </footer>
+
+  <script src="/pages.js?v=2026111901" defer></script>
+</body>
+</html>

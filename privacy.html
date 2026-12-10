@@ -1,0 +1,171 @@
+<!doctype html>
+<!--
+  ==========================================================================
+   fluxo.store — privacy policy — public/privacy.html
+  ==========================================================================
+
+   Bilingual (public/pages.js) and rewritten to describe what this storefront
+   and its API actually do, not a generic template:
+
+     - card data is handled by the payment gateway (Merchant of Record) and
+       never reaches this application;
+     - the browser keeps only the language preference ("fluxo_lang") and, when
+       a buyer has typed one, the email used for order lookups
+       ("customerEmail") — no advertising cookies, and the site loads no
+       analytics or third-party script.
+
+   Both of those storage keys are the ones public/*.js really reads, so the
+   page can be checked against the code instead of trusted as prose.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سياسة الخصوصية — fluxo.store</title>
+  <meta name="description" content="سياسة خصوصية fluxo.store: البيانات التي نجمعها، وكيف نستخدمها، ومن يعالجها، والتخزين المحلي في متصفحك.">
+  <meta name="theme-color" content="#FBF8FF">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js?v=2026111506"></script>
+  <link rel="stylesheet" href="/styles.css?v=2026111901">
+  <link rel="stylesheet" href="/clay.css?v=2026111901">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="fluxo.store">
+        <span class="brand-word" dir="ltr">fluxo<span class="brand-dot">.</span>store</span>
+      </a>
+      <nav class="header-nav">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="تفعيل الوضع الليلي" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g class="theme-toggle__moon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/>
+            </g>
+            <g class="theme-toggle__sun" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+            </g>
+          </svg>
+        </button>
+        <a href="/" data-ar="العودة للمتجر" data-en="Back to the store">العودة للمتجر</a>
+        <button id="lang-toggle" class="lang-toggle" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+
+    <h1 data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</h1>
+    <p class="page-lead"
+       data-ar="نجمع أقل قدر ممكن من البيانات — فقط ما يلزم لتسليم طلبك ودعمك وتحسين المتجر. آخر تحديث: نوفمبر 2026."
+       data-en="We collect as little as possible — only what is needed to deliver your order, support you and improve the store. Last updated: November 2026.">
+      نجمع أقل قدر ممكن من البيانات — فقط ما يلزم لتسليم طلبك ودعمك وتحسين المتجر. آخر تحديث: نوفمبر 2026.
+    </p>
+
+    <section>
+      <h2 data-ar="1. المعلومات التي نجمعها" data-en="1. What we collect">1. المعلومات التي نجمعها</h2>
+      <ul>
+        <li data-ar="البريد الإلكتروني المستخدم في الطلب — للتسليم، والتحقق من الطلب، والدعم."
+            data-en="The email address used for the order — for delivery, order verification and support.">البريد الإلكتروني المستخدم في الطلب — للتسليم، والتحقق من الطلب، والدعم.</li>
+        <li data-ar="تفاصيل الطلب: المنتج، المدة، القيمة والعملة، وحالة التسليم."
+            data-en="Order details: product, duration, amount and currency, and delivery status.">تفاصيل الطلب: المنتج، المدة، القيمة والعملة، وحالة التسليم.</li>
+        <li data-ar="بيانات التسليم (كود أو رابط تفعيل) محفوظة بشكل مشفَّر، وتظهر لك في صفحة الطلب."
+            data-en="Delivery data (a code or activation link) is stored encrypted and shown to you on the order page.">بيانات التسليم (كود أو رابط تفعيل) محفوظة بشكل مشفَّر، وتظهر لك في صفحة الطلب.</li>
+        <li data-ar="تفضيل اللغة وبريدك (إن أدخلته) محفوظان داخل متصفحك أنت، لا على خوادمنا."
+            data-en="Your language preference and, if you entered it, your email, are kept inside your own browser, not on our servers.">تفضيل اللغة وبريدك (إن أدخلته) محفوظان داخل متصفحك أنت، لا على خوادمنا.</li>
+        <li data-ar="عدّاد مجهول للزوار: معرّف جهاز عشوائي لمعرفة عدد المستخدمين الفريدين والأقسام الأكثر زيارة، بدون بريد أو اسم أو عنوان IP."
+            data-en="Anonymous visitor count: a random device identifier used to count unique visitors and popular sections, with no email, name or IP address.">عدّاد مجهول للزوار: معرّف جهاز عشوائي لمعرفة عدد المستخدمين الفريدين والأقسام الأكثر زيارة، بدون بريد أو اسم أو عنوان IP.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="2. ما لا نجمعه" data-en="2. What we do not collect">2. ما لا نجمعه</h2>
+      <ul>
+        <li data-ar="بيانات بطاقتك البنكية: تُدخَل عند بوابة الدفع ولا تمر عبر خوادمنا."
+            data-en="Your card details: they are entered at the payment gateway and never pass through our servers.">بيانات بطاقتك البنكية: تُدخَل عند بوابة الدفع ولا تمر عبر خوادمنا.</li>
+        <li data-ar="لا كوكيز تتبّع إعلانية، ولا أدوات تحليلات خارجية أو إعلانات على هذا الموقع. العدّاد الداخلي مجهول ومملوك للمتجر."
+            data-en="No advertising tracking cookies, and no third-party analytics or advertising tools on this site. The internal counter is anonymous and owned by the store.">لا كوكيز تتبّع إعلانية، ولا أدوات تحليلات خارجية أو إعلانات على هذا الموقع. العدّاد الداخلي مجهول ومملوك للمتجر.</li>
+        <li data-ar="لا نطلب كلمة مرور ولا ننشئ لك حساباً إلزامياً على الموقع."
+            data-en="We never ask for a password and we do not force you to create an account.">لا نطلب كلمة مرور ولا ننشئ لك حساباً إلزامياً على الموقع.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="3. كيف نستخدم المعلومات" data-en="3. How we use it">3. كيف نستخدم المعلومات</h2>
+      <ul>
+        <li data-ar="تسليم المنتج الرقمي بعد إتمام الدفع، وتتبّع حالة الطلب."
+            data-en="Delivering the digital product after payment, and tracking the order's status.">تسليم المنتج الرقمي بعد إتمام الدفع، وتتبّع حالة الطلب.</li>
+        <li data-ar="الرد على استفساراتك ومعالجة طلبات الاسترجاع."
+            data-en="Answering your enquiries and processing refund requests.">الرد على استفساراتك ومعالجة طلبات الاسترجاع.</li>
+        <li data-ar="حماية المتجر من الغش وإساءة استخدام الأكواد والمرتجعات."
+            data-en="Protecting the store from fraud and from abuse of codes and refunds.">حماية المتجر من الغش وإساءة استخدام الأكواد والمرتجعات.</li>
+        <li data-ar="الالتزام بالمتطلبات القانونية والمحاسبية."
+            data-en="Meeting legal and accounting requirements.">الالتزام بالمتطلبات القانونية والمحاسبية.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="4. من يعالج البيانات" data-en="4. Who processes it">4. من يعالج البيانات</h2>
+      <ul>
+        <li data-ar="بوابة الدفع الدولية كـ«بائع رسمي» (Merchant of Record): تعالج الدفع والفاتورة والضرائب."
+            data-en="The international payment gateway, as Merchant of Record: it processes the payment, the invoice and taxes.">بوابة الدفع الدولية كـ«بائع رسمي» (Merchant of Record): تعالج الدفع والفاتورة والضرائب.</li>
+        <li data-ar="مورّد الاشتراكات: يستلم الحد الأدنى اللازم لتفعيل المنتج."
+            data-en="The subscription supplier: it receives the minimum needed to activate the product.">مورّد الاشتراكات: يستلم الحد الأدنى اللازم لتفعيل المنتج.</li>
+        <li data-ar="مزوّد الاستضافة وقاعدة البيانات التي يشغّل عليها المتجر طلباته."
+            data-en="The hosting and database provider this store runs its orders on.">مزوّد الاستضافة وقاعدة البيانات التي يشغّل عليها المتجر طلباته.</li>
+      </ul>
+      <p data-ar="لا نبيع بياناتك ولا نتاجر بها مع أي طرف آخر."
+         data-en="We do not sell your data or trade it with anyone else.">لا نبيع بياناتك ولا نتاجر بها مع أي طرف آخر.</p>
+    </section>
+
+    <section>
+      <h2 data-ar="5. التخزين في متصفحك" data-en="5. Storage in your browser">5. التخزين في متصفحك</h2>
+      <ul>
+        <li data-ar="تفضيل اللغة (fluxo_lang) — حتى تفتح الصفحات بنفس لغتك في زيارتك القادمة."
+            data-en="Language preference (fluxo_lang) — so pages open in your language on your next visit.">تفضيل اللغة (fluxo_lang) — حتى تفتح الصفحات بنفس لغتك في زيارتك القادمة.</li>
+        <li data-ar="بريدك (customerEmail) إن أدخلته لمتابعة طلب — ويُمسح من إعدادات المتصفح في أي وقت."
+            data-en="Your email (customerEmail) if you entered it to follow an order — you can clear it from your browser settings at any time.">بريدك (customerEmail) إن أدخلته لمتابعة طلب — ويُمسح من إعدادات المتصفح في أي وقت.</li>
+        <li data-ar="كوكي عدّاد الزوار (fx_device): معرّف عشوائي محمي HttpOnly يبقى حتى سنة، ويُستخدم فقط لعدّ الجهاز مرة واحدة. لا يُقرأ بواسطة JavaScript ولا يحتوي بيانات شخصية."
+            data-en="Visitor counter cookie (fx_device): a random HttpOnly identifier kept for up to one year and used only to count the device once. It is not readable by JavaScript and contains no personal data.">كوكي عدّاد الزوار (fx_device): معرّف عشوائي محمي HttpOnly يبقى حتى سنة، ويُستخدم فقط لعدّ الجهاز مرة واحدة. لا يُقرأ بواسطة JavaScript ولا يحتوي بيانات شخصية.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ar="6. مدة الاحتفاظ وحقوقك" data-en="6. Retention and your rights">6. مدة الاحتفاظ وحقوقك</h2>
+      <p data-ar="نحتفظ ببيانات الطلب للمدة اللازمة للدعم والمحاسبة والالتزام القانوني، ثم تُحذف. ويمكنك في أي وقت أن تطلب منا نسخة من بيانات طلبك أو تصحيحها أو حذفها، عبر قنوات التواصل المنشورة."
+         data-en="We keep order data for as long as support, accounting and legal obligations require, then delete it. You may at any time ask us for a copy of your order data, ask us to correct it, or ask us to delete it, through the published support channels.">
+        نحتفظ ببيانات الطلب للمدة اللازمة للدعم والمحاسبة والالتزام القانوني، ثم تُحذف. ويمكنك في أي وقت أن تطلب منا نسخة من بيانات طلبك أو تصحيحها أو حذفها، عبر قنوات التواصل المنشورة.
+      </p>
+    </section>
+
+    <section>
+      <h2 data-ar="7. التواصل" data-en="7. Contact">7. التواصل</h2>
+      <p class="page-note">
+        <a href="/about.html#contact" data-ar="صفحة التواصل" data-en="Contact page">صفحة التواصل</a>
+        ·
+        <a href="/terms.html" data-ar="شروط الاستخدام" data-en="Terms of use">شروط الاستخدام</a>
+        ·
+        <a href="/returns.html" data-ar="سياسة الاسترجاع" data-en="Refund policy">سياسة الاسترجاع</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-ar="الأسعار معروضة بعملة كل منتج." data-en="Prices shown in each product's currency.">الأسعار معروضة بعملة كل منتج.</p>
+      <nav class="footer-nav" aria-label="روابط الثقة">
+        <a id="nav-about"   href="/about.html">من نحن</a>
+        <a id="nav-contact" href="/about.html#contact">تواصل معنا</a>
+        <a id="nav-returns" href="/returns.html">سياسة الاسترجاع</a>
+        <a id="nav-terms"   href="/terms.html">شروط الاستخدام</a>
+        <a id="nav-privacy" href="/privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <p class="footer-brand">fluxo<span class="footer-brand__accent">.</span>store</p>
+    </div>
+  </footer>
+
+  <script src="/pages.js?v=2026111901" defer></script>
+</body>
+</html>

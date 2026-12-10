@@ -1,0 +1,740 @@
+/* fluxo.store — storefront catalogue styles.
+   Self-contained on purpose: the home page is a product grid, not the old
+   e-book landing page, so it does not inherit book.css or the wallet-era
+   storefront rules. NOTE (identity, 2026-11-17): the dark tokens in :root
+   below (#080c14 / #38bdf8) are NOT the live look — clay.css loads after
+   this file and redefines the same tokens to the light Fluxo palette
+   (white / lavender / purple). They only show if clay.css fails to load. */
+
+:root {
+  --bg: #080c14;
+  --bg-elevated: #0f1624;
+  --bg-card: #101a2b;
+  --border: rgba(122, 142, 168, 0.18);
+  --border-strong: rgba(122, 142, 168, 0.32);
+  --text: #e8edf5;
+  --text-muted: #94a6bd;
+  --text-faint: #64768e;
+  --accent: #38bdf8;
+  --accent-ink: #04121c;
+  --wa: #25d366;
+  --radius: 16px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+/* The loading/empty block is display:flex, which outweighs the user agent's
+   [hidden] rule — without this the spinner would stay on screen above the
+   grid it was replaced by. */
+[hidden] { display: none !important; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+  color: var(--text);
+  font-family: "Segoe UI", "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(8, 12, 20, 0.78);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(79, 216, 255, 0.35)) drop-shadow(0 0 12px rgba(165, 107, 255, 0.25));
+}
+
+.brand-dot { color: var(--accent); }
+
+.header-nav { display: flex; align-items: center; gap: 12px; }
+
+/* ------------------------------------------------------- section header */
+
+.group-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 4px 0 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.group-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.group-back:hover { color: var(--accent); border-color: var(--accent); }
+
+.group-nav__title { font-size: 1.05rem; font-weight: 800; }
+
+/* No .group-nav__count any more: the count lives on the catalogue-meta
+   line below the pill (round 3), so the pill is the section name only. */
+
+/* ------------------------------------------------------------------ grid */
+
+.products { padding-bottom: 64px; }
+
+/* Three section/product cards per row on desktop. On a phone the sections
+   stay one full-width card per row and the products use two per row (see the
+   phone blocks below) — "three at a time" survives only as the batch-of-three
+   dividers on the sections page. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* store.js mounts the cards in batches of three. On desktop a batch is
+   `display: contents`, so its three cards are exactly one row. On a phone the
+   batch stays a visible block with a divider only for the sections grid; the
+   products grid flattens it to `display: contents` and lays the cards out in a two-per-row grid (see the phone blocks below). */
+.triplet-group { display: contents; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-elevated));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+/* A section card opens the section wherever it is tapped, not only on its
+   links, so the whole card advertises itself as the target. */
+.card--group { cursor: pointer; }
+
+/* The artwork is now a full subscription pass (public/brands/pass-*.svg), not
+   an app icon, so it fills the whole picture box edge to edge: no white chip,
+   no letterboxing, just the card's own dark glass design. Supplier logos are
+   usually square, so in a wide frame they sit centred on the frame's own
+   background — which must be plain card white (clay.css .card-media, loaded
+   after this file, is the live rule; it used to be a lavender gradient, and
+   that is what showed as wide lavender side bars on white logos). No blurred
+   copy underneath any more. The picture keeps a small inset so a logo that
+   touches its own file edges (Canva "C") never looks clipped by the frame. */
+.card-media {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: filter 0.35s ease;
+}
+
+.card-media .card-media-image {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 8px;
+}
+.card:hover .card-media .card-media-image { filter: brightness(1.06); }
+
+.card-initial {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: rgba(232, 237, 245, 0.85);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 18px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { color: var(--accent); }
+
+.card-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  display: block;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* NO cap on .card-desc — the full description always renders (2026-11-17,
+   owner order: description + terms complete on the card, for every product).
+   History: the 2-line cap (max-height 3em + overflow hidden + fade mask,
+   commit 22cdd644) ended long descriptions with a gradient fade, hiding
+   e.g. "كامل المدة." on Jam and "الضمان: موجود" on Quizlet Option A.
+   A line-clamp is NOT the answer either: CSS.supports("line-clamp", "2")
+   is FALSE in the checking engine, so the @supports fix in f1e1472f was
+   dead code and the legacy -webkit-line-clamp path cut at CHARACTER level
+   ("كامل" -> "كام…", 75 -> "5…"). So there is no truncation mechanism at
+   all now: no max-height, no overflow hidden, no mask, no ellipsis.
+   Text wraps at word boundaries; the card simply grows taller. Longest
+   live descriptions are ~690 chars (eSIM country-list products), measured
+   in the real engine at 11 lines at desktop card width (331px content)
+   and 26 lines at phone width (145px content) — tall cards, but complete,
+   as ordered. overflow-wrap: break-word only
+   breaks a single token that alone exceeds the line width — no such token
+   exists in the live catalogue (longest description token is 13 chars),
+   so it never engages on real data. Phone shows the description too
+   (the old display: none in the phone block below is removed). */
+@supports (line-clamp: 2) {
+  .card-title { display: block; line-clamp: 2; }
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.card-price {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(37, 211, 102, 0.12);
+  color: var(--wa);
+  border: 1px solid rgba(37, 211, 102, 0.28);
+}
+
+.badge--out {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.28);
+}
+
+/* "التحقق عند الطلب": a product bought only after a manual check. Blue text on
+   a blue-tinted surface — contrast is well above WCAG AA (4.5:1) on the dark
+   card background. */
+.badge--request {
+  background: rgba(96, 165, 250, 0.14);
+  color: #bfdbfe;
+  border-color: rgba(147, 197, 253, 0.42);
+}
+
+.badge--popular {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+
+/* Provider number: which supplier this offer came from (1, 2, 3 …). */
+.badge--provider {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.card-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn-wa, .btn-details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+
+.btn-wa {
+  flex: 1;
+  background: var(--wa);
+  color: #06210f;
+}
+
+.btn-wa:hover { filter: brightness(1.06); }
+
+.btn-wa--ghost {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--wa);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  padding: 8px 14px;
+}
+
+.btn-wa--ghost:hover { background: rgba(37, 211, 102, 0.1); filter: none; }
+
+.btn-wa[aria-disabled="true"] {
+  background: var(--bg-elevated);
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.btn-details {
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-details:hover { color: var(--text); border-color: var(--border-strong); }
+
+/* The whole-section action: one wide, unmissable button per section card. */
+.btn-cta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.btn-cta:hover { filter: brightness(1.06); }
+
+/* ----------------------------------------------------------- states/loading */
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 72px 16px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.state--error { color: #fca5a5; }
+
+.state button {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 28px;
+  background: rgba(8, 12, 20, 0.6);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.footer-note { margin: 0; color: var(--text-faint); font-size: 0.84rem; }
+
+.footer-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.footer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.footer-nav a:hover { color: var(--accent); }
+
+.footer-brand { margin: 0; font-weight: 800; color: var(--text); }
+.footer-brand__accent { color: var(--accent); }
+
+/* ------------------------------------------- phone: sections, one column
+   This block is the SECTIONS grid (the products grid overrides it in the
+   "Phone product grid" block below). A phone gets ONE column and reads in
+   batches of three: each `.triplet-group` holds three cards with a soft
+   divider after it, and the card itself is compact (wide 2.55:1 artwork,
+   tight body, full description below the title) so a batch reads
+   comfortably. Scroll-snap pauses at each batch so the "three at a time"
+   rhythm is felt while browsing. */
+@media (max-width: 767px) {
+  .products { padding-bottom: 40px; }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    scroll-snap-type: y proximity;
+  }
+
+  .triplet-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-block: 10px 16px;
+    border-bottom: 1px dashed rgba(122, 142, 168, 0.22);
+    scroll-snap-align: start;
+  }
+
+  .triplet-group:last-child { border-bottom: 0; }
+
+  .card { border-radius: 14px; }
+  .card-media { aspect-ratio: 2.55 / 1; }
+  .card-body { gap: 6px; padding: 9px 12px 11px; }
+  .card-title { font-size: 0.96rem; line-height: 1.3; -webkit-line-clamp: 1; }
+  .card-row { gap: 8px; }
+  .card-price { font-size: 1rem; }
+  .badge { padding: 2px 8px; font-size: 0.68rem; white-space: normal; }
+  .btn-wa, .btn-details { padding: 8px 12px; font-size: 0.85rem; }
+  .btn-cta { padding: 10px 16px; font-size: 0.9rem; }
+
+  .group-nav { gap: 8px 12px; padding: 10px 12px; }
+  .group-back { padding: 6px 10px; font-size: 0.8rem; }
+  .group-nav__title { font-size: 0.98rem; }
+
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ------------------------------------------------- nested sections */
+.subgroups { margin-block-end: 28px; }
+
+.subgroups__title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.subgroups__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.badge--nested {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.cta-short { display: none; }
+
+/* Phone product grid: two cards per row (round 1, 2026-11-17), same as the
+   sub-sections. The top-level sections stay one full-width card per row. */
+@media (max-width: 767px) {
+  .subgroups { margin-block-end: 20px; }
+  .subgroups__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  /* Compact sub-section cards, same as the top-level section cards. */
+  .subgroups__grid .card { border-radius: 12px; }
+  .subgroups__grid .card-media { aspect-ratio: 1 / 1; }
+  .subgroups__grid .card-body { gap: 5px; padding: 8px 9px 10px; }
+  .subgroups__grid .card-title {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    min-height: 2.6em;
+  }
+  .subgroups__grid .card-row { flex-wrap: wrap; gap: 4px; }
+  .subgroups__grid .badge { padding: 2px 6px; font-size: 0.62rem; }
+  .subgroups__grid .card-actions { display: none; }
+
+  .grid--products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    scroll-snap-type: none;
+  }
+
+  .grid--products .triplet-group {
+    display: contents;
+    padding: 0;
+    border: 0;
+  }
+
+  .grid--products .card { border-radius: 12px; }
+  .grid--products .card-media { aspect-ratio: 1 / 1; }
+  .grid--products .card-body { gap: 5px; padding: 8px 9px 10px; }
+
+  .grid--products .card-title {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    -webkit-line-clamp: 2;
+    min-height: 2.7em;
+  }
+
+  .grid--products .card-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .grid--products .card-price { font-size: 0.86rem; white-space: nowrap; }
+
+  .grid--products .badge {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .grid--products .card-actions { gap: 0; }
+  .grid--products .btn-details { display: none; }
+
+  .grid--products .btn-wa {
+    width: 100%;
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .grid--products .cta-long { display: none; }
+  .grid--products .cta-short { display: inline; }
+}
+
+/* ------------------------------------------------- product variants ----
+   One card per base product: duration and provider pills inside the card,
+   a stock chip on the picture, and a button that itself shows availability.
+   Filter tabs sit above a section's product grid. */
+.variant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill:hover { border-color: var(--accent); }
+
+.pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* Remaining stock, when the supplier reports an exact number. Identity:
+ * deep brand purple with light lavender text — gold is reserved for money
+ * only (BRAND.md), so the old amber chip is gone. */
+.stock-chip {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(26, 16, 70, 0.88);
+  color: #e9e2ff;
+  border: 1px solid rgba(165, 107, 255, 0.5);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Out of stock / unknown availability / no price: brand-purple enquiry
+ * button in the header brand gradient (#1A1046 → #6C2BD9) with ink text.
+ * Gold is reserved for money only (BRAND.md), so the old grey-orange
+ * button with gold text is gone. */
+.btn-wa--out {
+  background: linear-gradient(135deg, #1a1046, #6c2bd9);
+  color: #f4f6ff;
+  border: 1px solid rgba(165, 107, 255, 0.45);
+  border-bottom-color: rgba(165, 107, 255, 0.45);
+  box-shadow: none;
+}
+
+.btn-wa--out:hover { filter: brightness(1.12); box-shadow: none; transform: none; }
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 0 16px;
+  padding-bottom: 4px;
+}
+
+.filter-tab {
+  flex: none;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-tab:hover { color: var(--text); border-color: var(--accent); }
+
+.filter-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .pill { font-size: 0.7rem; padding: 3px 9px; }
+  .filter-tabs { margin-bottom: 12px; }
+  .filter-tab { font-size: 0.8rem; padding: 6px 12px; }
+}
+
+/* ---- Price with the official Omani Rial sign ---- */
+.price-omr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.price-omr .omr-symbol {
+  width: auto;
+  height: 1em;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.price-omr__amount { line-height: 1; }
+.card-price.price-omr {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--clay-lavender);
+  border: 1px solid var(--clay-line-strong);
+  color: var(--clay-ink);
+}
+
+/* Phone line counts for standard line-clamp (same note as above): section
+   cards keep 1-line titles, product/sub-section cards keep 2-line titles.
+   Must mirror the -webkit-line-clamp counts in the phone media queries,
+   or the phone titles would silently change line count in supporting
+   browsers. Placed last so it wins on order at equal specificity. */
+@media (max-width: 767px) {
+  @supports (line-clamp: 1) {
+    .card-title { display: block; line-clamp: 1; }
+    .grid--products .card-title,
+    .subgroups__grid .card-title { display: block; line-clamp: 2; }
+  }
+}
+
+/* Empty-state notice under the filter tabs: same muted centred look as
+ * the .state empty text, for filtered views with zero visible cards. */
+.filter-empty {
+  margin: 0 0 16px;
+  padding: 24px 16px;
+  color: var(--text-muted);
+  text-align: center;
+}

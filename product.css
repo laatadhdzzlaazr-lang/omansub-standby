@@ -1,0 +1,391 @@
+/* ==========================================================================
+   fluxo.store — product detail page styles
+   ========================================================================== */
+
+.product-detail-wrap {
+  padding-block: clamp(32px, 6vw, 64px);
+  min-height: 60dvh;
+}
+
+/* Back button */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: color var(--transition), border-color var(--transition);
+}
+.btn-back:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- Detail card ---- */
+.pd-card {
+  max-width: 680px;
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 5vw, 48px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Full artwork, never cropped: contain keeps the whole uploaded picture
+   visible whatever its aspect ratio. A small inset keeps a logo that
+   touches its own file edges (Canva "C") from looking clipped by the
+   frame — same treatment as the storefront card image. */
+.pd-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  margin-block-end: 24px;
+}
+
+/* ---- Variant selectors (durations + providers of the same product) ----
+   Same pills as the storefront card: pressed pill is the accent colour. */
+.pd-variant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 24px;
+}
+
+.pd-variant-row[hidden] { display: none; }
+
+.pd-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pd-pill:hover { border-color: var(--accent); }
+
+.pd-pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* top row */
+.pd-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+
+.pd-name {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pd-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 999px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+/* divider */
+.pd-divider {
+  border: none;
+  border-block-start: 1px solid var(--border);
+  margin-block: 20px;
+}
+
+/* description (feature F1): below price & stock; the admin's line breaks
+   are preserved; the element is not rendered at all when empty. */
+.pd-description {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-line;
+  margin: 24px 0 28px;
+}
+
+/* YouTube video — replaces the written description when the product has
+   one (see product.js). Responsive 16:9, same spacing as the description. */
+.pd-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 24px 0 28px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* price row */
+.pd-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-block-end: 24px;
+}
+
+.pd-price-label {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.pd-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+/* stock row */
+.pd-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  margin-block-end: 24px;
+}
+
+.pd-stock-label {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.pd-stock {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pd-stock--ok {
+  color: var(--green);
+}
+
+/* Bought on request: no bot stock exists, so the row speaks availability
+   language in the same blue as the card badge. Declared here (not inline) so
+   the CSP `style-src 'self'` does not strip the colour. */
+.pd-stock--request {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(147, 197, 253, 0.42);
+}
+
+.pd-stock--in {
+  color: #86efac;
+}
+
+.pd-stock--checking {
+  color: #fde68a;
+}
+
+.pd-stock--out {
+  color: #f87171;
+}
+
+/* WhatsApp button — dark text on the green, as on the storefront card:
+   white on #25d366 is 1.98:1 (fails WCAG AA even for large text); dark
+   #06210f on #25d366 is 8.59:1. The icon follows the text colour. */
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 24px;
+  background: #25d366;
+  color: #06210f;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+.btn-whatsapp:active { transform: scale(0.98); }
+
+.btn-whatsapp svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* Support actions (feature F4): WhatsApp big button + Telegram button */
+.pd-support-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.btn-telegram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid rgba(56,189,248,0.35);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.btn-telegram:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.btn-telegram:active { transform: scale(0.98); }
+.btn-telegram svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.pd-note {
+  margin-block-start: 14px;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* ---- Loading skeleton ---- */
+.pd-loading {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.sk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.sk-line {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  margin-block-end: 14px;
+}
+.sk-title  { height: 28px; width: 65%; }
+.sk-badge  { height: 20px; width: 22%; }
+.sk-body   { height: 14px; }
+.sk-short  { height: 14px; width: 75%; }
+.sk-price  { height: 24px; width: 35%; margin-block-start: 24px; }
+
+/* ---- Error state ---- */
+.pd-error {
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+.pd-error .state-icon { font-size: 2.5rem; margin-block-end: 12px; }
+.pd-error p { margin: 0 0 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line        { animation: none; background: var(--surface-2); }
+  .btn-whatsapp,
+  .btn-telegram,
+  .btn-back       { transition: none; }
+  .btn-whatsapp:hover,
+  .btn-telegram:hover { transform: none; }
+}
+
+/* "التحقق عند الطلب" — blue, matching the storefront card badge. */
+.pd-badge--request {
+  text-transform: none;
+  color: #bfdbfe;
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(147, 197, 253, 0.42);
+}
+
+/* ---- Price with the official Omani Rial sign ---- */
+.pd-price.price-omr {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--clay-lavender);
+  border: 1px solid var(--clay-line-strong);
+  color: var(--clay-ink);
+}
+.pd-price .omr-symbol {
+  width: auto;
+  height: 0.9em;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+.pd-price .price-omr__amount { line-height: 1; }
+
+/* Per-product popularity badge (independent of the section badge). */
+.pd-badge--popular {
+  color: #9a3412;
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+/* Provider badge (مزود 1 / 2 / 3) on the product page. */
+.pd-badge--provider {
+  text-transform: none;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.32);
+}

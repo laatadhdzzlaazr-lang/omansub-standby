@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  ==========================================================================
+   fluxo.store — display-only home document (SERVICE_ROLE=display)
+   public/display-storefront.html
+  ==========================================================================
+
+   This is the page the read-only showcase instance serves at "/" instead of
+   the e-book sales page (see src/middleware/displayStorefront.js). It renders
+   the catalogue grouped into the catalogue's sections (GET /api/groups,
+   GET /api/products): image, name, price and stock as plain text on the cards
+   the storefront already styles (.product-card in public/styles.css) — no
+   purchase control anywhere, and no checkout script of any kind is loaded
+   here.
+
+   The description of a product is deliberately NOT on the card: a grid of
+   prose made every card a different height and pushed the price out of sight.
+   It is shown on the product's own page, one click away.
+
+   Bilingual by construction: public/display.js carries the Arabic and English
+   wording for the fixed strings in one STRINGS table and writes it by element
+   id, so the visitor's language (the same "fluxo_lang" key the rest of the
+   site uses) never leaves Arabic chrome next to English product names. The
+   markup below is authored in Arabic, which is what a browser with scripting
+   off shows.
+
+   The body carries `service-display` so the deployment role a browser is
+   looking at is visible in the markup itself.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- The fixed strings below are authored in Arabic (the no-JS fallback) and
+       replaced by public/display.js from its STRINGS table the moment the
+       visitor's language is known, exactly like public/product.js does. One
+       source of truth for translations: the script, not the markup. -->
+  <title>المنتجات — fluxo.store</title>
+  <meta name="description" content="منتجات fluxo.store الرقمية: اشتراكات وأكواد وأرصدة، بأسعار ظاهرة على كل منتج.">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="stylesheet" href="/styles.css?v=2026111901">
+  <!-- Sections, chips, the section index and the page bar: display-only classes
+       (public/display.css), so the shared stylesheet stays untouched and the
+       primary store keeps rendering exactly as before. -->
+  <link rel="stylesheet" href="/display.css?v=2026110601">
+</head>
+<body class="service-display">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="fluxo.store">
+        fluxo<span class="brand-dot">.</span>store
+      </a>
+      <nav class="header-nav display-nav" aria-label="روابط الثقة">
+        <a id="nav-about"   href="/about.html">من نحن</a>
+        <a id="nav-contact" href="/about.html#contact">تواصل معنا</a>
+        <a id="nav-returns" href="/returns.html">سياسة الاسترجاع</a>
+        <a id="nav-terms"   href="/terms.html">شروط الاستخدام</a>
+        <button id="lang-toggle" class="lang-toggle" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content" id="main-content">
+    <h1 id="page-title">المنتجات</h1>
+    <p class="page-lead" id="page-subtitle">اشتراكات وأكواد وأرصدة رقمية — كل منتج يعرض سعره وتوفّره قبل الشراء، والوصف يظهر داخل صفحة المنتج.</p>
+
+    <!-- Section index: one link per section, appended by /display.js. A chip
+         whose section is on another page links to that page's URL. -->
+    <nav id="display-filters" class="display-filters" aria-label="الأقسام"></nav>
+
+    <!-- One section (heading + product grid) per catalogue section, appended by
+         /display.js. The loading state is the same .state-box the rest of the
+         site uses so the page never flashes empty. -->
+    <div id="display-grid" class="display-sections" aria-live="polite">
+      <div class="state-box"><p>جارٍ تحميل المنتجات…</p></div>
+    </div>
+
+    <!-- Page bar: prev/next over the catalogue, appended state by /display.js.
+         It stays hidden while the whole catalogue fits on one page. -->
+    <nav id="display-pagination" class="display-pagination" aria-label="تصفّح الصفحات" hidden>
+      <button id="page-prev" class="display-page-btn" type="button">السابق</button>
+      <span id="page-status" class="display-page-status" role="status" aria-live="polite"></span>
+      <button id="page-next" class="display-page-btn" type="button">التالي</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-text">جميع الأسعار بالريال العماني. نسخة عرض للقراءة فقط.</p>
+      <nav class="footer-nav" aria-label="روابط الثقة">
+        <a href="/about.html">من نحن</a>
+        <a href="/about.html#contact">تواصل معنا</a>
+        <a href="/returns.html">سياسة الاسترجاع</a>
+        <a href="/terms.html">شروط الاستخدام</a>
+        <a href="/privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <p class="footer-brand">fluxo<span class="footer-brand__accent">.</span>store</p>
+    </div>
+  </footer>
+
+  <script src="/display.js?service=display&v=2026111901" defer></script>
+</body>
+</html>

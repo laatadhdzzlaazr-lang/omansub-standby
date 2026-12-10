@@ -1,0 +1,219 @@
+/* ==========================================================================
+   fluxo.store — display-only storefront additions (SERVICE_ROLE=display)
+   public/display.css
+   ==========================================================================
+
+   Loaded only by public/display-storefront.html, which the display instance
+   alone serves (see src/middleware/displayStorefront.js). Everything here is
+   namespaced `display-*` (plus the page bar) so no selector can match an
+   element of the primary store: public/styles.css is deliberately left
+   untouched, and the display page keeps the shared logo, colours and card
+   design by loading it first.
+
+   Note on `[hidden]`: the page bar below is a flex row, and a plain
+   `display: flex` rule beats the user-agent's `[hidden] { display: none }`.
+   The `.display-pagination[hidden]` rule restores it, so the bar really does
+   disappear while the catalogue fits on one page.
+
+   ========================================================================== */
+
+/* ---- Header: trust links + language toggle ---- */
+/*
+ * The display page is the only storefront document with a full trust nav in
+ * its header, so those links are styled here rather than in the shared
+ * stylesheet: `.header-nav` is a flex row, and the anchors inside it inherit
+ * the browser's default link colours unless they are given their own.
+ */
+.display-nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 4px;
+  column-gap: 14px;
+}
+
+.display-nav a {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.display-nav a:hover,
+.display-nav a:focus-visible {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .display-nav a { font-size: 0.78rem; }
+  .display-nav { column-gap: 10px; }
+}
+
+/* ---- Section bar: one link per section ---- */
+.display-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 4px 22px;
+}
+
+.display-chip {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.display-chip:hover,
+.display-chip:focus-visible {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* The section the visitor is currently reading — the other chips are links to
+   another page of the catalogue, so this one has to stand out. */
+.display-chip--current {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* ---- One section: heading + product grid ---- */
+/*
+ * A section is a heading over a grid, not a box: the shared stylesheet's
+ * `.page-content section` rule paints every <section> on a trust page as a
+ * panel, and a grid of cards inside a panel reads as a box in a box. The
+ * colours and radii of the cards themselves stay exactly as they were.
+ */
+/* Compounded with .page-content so the reset outranks the shared panel rule
+   (`.page-content section`), which is more specific than a lone class. */
+.page-content .display-section {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-block-end: 32px;
+  /* The header is sticky, so a section jumped to must clear it. */
+  scroll-margin-block-start: 96px;
+}
+
+.display-section__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 8px;
+  /* Chips link straight to this heading, which the sticky header must not
+     cover once the browser jumps to it. */
+  scroll-margin-block-start: 96px;
+}
+
+.display-section__count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+/* The cheapest product of the section: the price a visitor wants before
+   opening anything, on the section itself. */
+.display-section__price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* A section that continues from the previous page, marked so the repeated
+   heading does not read as a duplicate section. */
+.display-section__continued {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-faint);
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+/* ---- Page bar: prev / next over the catalogue ---- */
+.display-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-block-start: 1px solid var(--border);
+  margin-block-start: 8px;
+  padding-block-start: 22px;
+}
+
+/* `display: flex` above would otherwise defeat the hidden attribute. */
+.display-pagination[hidden] {
+  display: none;
+}
+
+.display-page-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 22px;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.display-page-btn:hover:not(:disabled),
+.display-page-btn:focus-visible:not(:disabled) {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.display-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.display-page-status {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Provider number shown beside the product name in the read-only catalogue. */
+.product-provider {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
